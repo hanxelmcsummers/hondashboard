@@ -115,7 +115,14 @@
   .bo-subtab[data-sub="stock"].active{color:#1a7a4c; border-bottom-color:#1a7a4c;}
   [data-panel="backorder"] #stockKpi .kpi{ border-top-color:#1a7a4c; }
   [data-panel="backorder"] #stockKpi .kpi .value{ color:#1a7a4c; }
+  [data-panel="backorder"] #gudangKpi .kpi{ border-top-color:#b45309; }
+  [data-panel="backorder"] #gudangKpi .kpi .value{ color:#b45309; }
   #stockGroupTable .dtable table, #stockKelompokTable table, #stockDetailTable table{width:100%;}
+  tr.stk-row:hover td{background:#eef7f0;}
+  .stk-sub{padding:6px 10px 10px 22px; max-height:340px; overflow:auto;}
+  .stk-subtable{width:100%; font-size:12.5px;}
+  .stk-subtable th{background:#f3f7fb; position:sticky; top:0; z-index:1;}
+  .stk-subtable td, .stk-subtable th{padding:5px 8px;}
   [data-panel="backorder"] .bo-subpanel[data-sub="stock"] .chart-box{ border-top:3px solid #1a7a4c; }
   [data-panel="backorder"] .bo-subpanel[data-sub="stock"] .chart-box h3{ color:#1a7a4c; }
   [data-panel="backorder"] .bo-subpanel[data-sub="stock"] .dtable th{ background:#1a7a4c; }
@@ -334,6 +341,8 @@
   .kpi .value .delta.up, .delta.up{color:#1a7a4c; background:#e3f5ec;}
   .kpi .value .delta.down, .delta.down{color:#c8324b; background:#fdeaed;}
   .kpi-grid.kpi-3{grid-template-columns:repeat(3,1fr); margin-top:-4px;}
+  .kpi-grid.kpi-4{grid-template-columns:repeat(4,1fr); margin-top:-4px;}
+  @media(max-width:900px){ .kpi-grid.kpi-4{grid-template-columns:repeat(2,1fr);} }
   @media(max-width:900px){ .kpi-grid.kpi-3{grid-template-columns:1fr;} }
   .kpi .value.small{font-size:17px;}
 
@@ -597,19 +606,19 @@
             <div class="dual-cap">🏢 Stock 1000 (Induk)</div>
             <label class="btn btn-soft" for="stock1000Input" style="background:#e6f4ea;color:#1a7a4c;">Pilih File Stock 1000</label>
             <input type="file" id="stock1000Input" accept=".xlsx,.xls,.csv">
-            <div class="dual-note">Kolom: Mat.Grp, Material Number, Description, Stock, 900, 902.</div>
+            <div class="dual-note">Kolom: Mat.Grp*, Material Number, Description, Stock, 900, 902. <em>*opsional bila Masterlist Part dimuat.</em></div>
           </div>
           <div class="dual-slot">
             <div class="dual-cap">🏬 HEPS 6000</div>
             <label class="btn btn-soft" for="stock6000Input" style="background:#e6f4ea;color:#1a7a4c;">Pilih File HEPS 6000</label>
             <input type="file" id="stock6000Input" accept=".xlsx,.xls,.csv">
-            <div class="dual-note">Kolom: Mat.Grp, Material Number, Description, Stock.</div>
+            <div class="dual-note">Kolom: Mat.Grp*, Material Number, Description, Stock. <em>*opsional bila Masterlist Part dimuat.</em></div>
           </div>
           <div class="dual-slot">
             <div class="dual-cap">🏬 HEPS 6800</div>
             <label class="btn btn-soft" for="stock6800Input" style="background:#e6f4ea;color:#1a7a4c;">Pilih File HEPS 6800</label>
             <input type="file" id="stock6800Input" accept=".xlsx,.xls,.csv">
-            <div class="dual-note">Kolom: Mat.Grp, Material Number, Description, Stock.</div>
+            <div class="dual-note">Kolom: Mat.Grp*, Material Number, Description, Stock. <em>*opsional bila Masterlist Part dimuat.</em></div>
           </div>
         </div>
 
@@ -619,6 +628,33 @@
           &nbsp;·&nbsp;
           <a href="#" id="stockHepsTpl" style="color:#1a7a4c;font-weight:600;">Template HEPS</a>
         </p>
+      </div>
+
+      <div class="upload-card">
+        <h4 style="margin:0 0 4px;color:#b45309;">🏭 Data Gudang (Delivery)</h4>
+        <p style="margin:2px 0 12px;font-size:13px;color:var(--muted);">Data delivery gudang (.xlsx). Butuh sheet <b>Dealer</b> &amp; <b>Rincian Item</b>. Mengaktifkan sub-tab <b>Gudang</b> di halaman Back Order.</p>
+
+        <div class="dual-upload">
+          <div class="dual-slot">
+            <div class="dual-cap">📗 Workbook gabungan (2 sheet)</div>
+            <label class="btn btn-soft" for="gudangInput" style="background:#fef3e2;color:#b45309;">Pilih Workbook</label>
+            <input type="file" id="gudangInput" accept=".xlsx,.xls">
+            <div class="dual-note">Satu file berisi sheet <code>Dealer</code> dan <code>Rincian Item</code>.</div>
+          </div>
+          <div class="dual-slot">
+            <div class="dual-cap">📄 Atau dua file terpisah</div>
+            <label class="btn btn-soft" for="gudangDealerInput" style="background:#fef3e2;color:#b45309;">Sheet Dealer</label>
+            <input type="file" id="gudangDealerInput" accept=".xlsx,.xls">
+            <label class="btn btn-soft" for="gudangItemInput" style="background:#fef3e2;color:#b45309;margin-top:6px;">Sheet Rincian Item</label>
+            <input type="file" id="gudangItemInput" accept=".xlsx,.xls">
+            <div class="dual-note">Bila Dealer &amp; Rincian Item berasal dari file berbeda.</div>
+          </div>
+        </div>
+
+        <div id="gudangStatusFront" style="margin-top:10px;font-size:13px;color:var(--muted);min-height:18px;"></div>
+        <div style="margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.6;">
+          Ringkasan delivery per <b>Customer</b>, per <b>Kategori Product</b>, dan per <b>Salesman</b> — masing-masing bisa di-drill down.
+        </div>
       </div>
     </div>
 
@@ -655,6 +691,10 @@
             <label class="gs-box"><span>HEPS 6000</span><textarea id="gsStock6000" rows="2" placeholder="link CSV…"></textarea><div class="gs-msg" id="gsStock6000Msg"></div></label>
             <label class="gs-box"><span>HEPS 6800</span><textarea id="gsStock6800" rows="2" placeholder="link CSV…"></textarea><div class="gs-msg" id="gsStock6800Msg"></div></label>
           </div>
+          <!-- GUDANG -->
+          <div class="gs-group"><div class="gs-gtitle" style="color:#b45309;">🏭 Gudang (STB)</div>
+            <label class="gs-box"><span>Data Gudang / STB</span><textarea id="gsGudang" rows="2" placeholder="link CSV…"></textarea><div class="gs-msg" id="gsGudangMsg"></div></label>
+          </div>
           <!-- OMZET TARGETS -->
           <div class="gs-group"><div class="gs-gtitle" style="color:#7A4F9E;">🎯 Target Omzet</div>
             <label class="gs-box"><span>Per Salesman</span><textarea id="gsOmzTgtSalesman" rows="1" placeholder="link CSV…"></textarea><div class="gs-msg" id="gsOmzTgtSalesmanMsg"></div></label>
@@ -671,6 +711,7 @@
           <div class="gs-group"><div class="gs-gtitle" style="color:var(--blue);">🗂️ Pemetaan</div>
             <label class="gs-box"><span>Nama Produk (tambahan)</span><textarea id="gsProduct" rows="1" placeholder="link CSV…"></textarea><div class="gs-msg" id="gsProductMsg"></div></label>
             <label class="gs-box"><span>Customer Group / CGrp (tambahan)</span><textarea id="gsCgrp" rows="1" placeholder="link CSV…"></textarea><div class="gs-msg" id="gsCgrpMsg"></div></label>
+            <label class="gs-box"><span>Masterlist Part (Part Number SAP → Material Group)</span><textarea id="gsMasterlist" rows="2" placeholder="link CSV…">https://docs.google.com/spreadsheets/d/e/2PACX-1vQFLPY151CI-PyBeu37t7B_sksz_pOPCy3u5aJuO2FgcPrPbZAWnhprP099NYj7uz2fEf4NQO_-MGW8/pub?gid=605039970&single=true&output=csv</textarea><div class="gs-msg" id="gsMasterlistMsg"></div></label>
           </div>
         </div>
 
@@ -1030,6 +1071,7 @@
         <div class="bo-subtabs" id="boSubtabs">
           <button class="bo-subtab active" data-sub="bo">📥 Back Order</button>
           <button class="bo-subtab" data-sub="stock">📦 Stock</button>
+          <button class="bo-subtab" data-sub="gudang">🏭 Gudang</button>
         </div>
 
         <!-- ===== Sub-panel: BO ===== -->
@@ -1107,10 +1149,15 @@
           </h3>
           <div class="kpi-grid kpi-3" id="boTvaRunKpi" style="margin:0 0 14px;"></div>
           <div class="tva-controls">
+            <span style="font-size:12px;color:var(--muted);">Sumber:</span>
+            <span class="toggle" id="boTvaSourceToggle" title="Pakai Order atau Supply untuk Actual">
+              <button class="tg active" id="boTvaSrcOrder" data-mode="order">Order</button>
+              <button class="tg" id="boTvaSrcSupply" data-mode="supply">Supply</button>
+            </span>
             <span style="font-size:12px;color:var(--muted);">Metrik:</span>
             <span class="toggle" id="boTvaMetricToggle">
-              <button class="tg active" id="boTvaMetricNet" data-mode="net">Net Order (Rp)</button>
-              <button class="tg" id="boTvaMetricQty" data-mode="qty">Order Qty</button>
+              <button class="tg active" id="boTvaMetricNet" data-mode="net">Net (Rp)</button>
+              <button class="tg" id="boTvaMetricQty" data-mode="qty">Qty</button>
             </span>
             <span id="boTvaScopeNote" style="font-size:12px;color:var(--muted);margin-left:auto;"></span>
           </div>
@@ -1204,6 +1251,88 @@
             </div>
           </div>
         </div><!-- /bo-subpanel[stock] -->
+
+        <!-- ===== Sub-panel: GUDANG ===== -->
+        <div class="bo-subpanel" data-sub="gudang" style="display:none;">
+          <div class="chart-box full" style="margin-bottom:10px;">
+            <h3 style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span>🏭 Gudang — Delivery Dashboard</span>
+              <span style="display:flex;gap:8px;align-items:center;font-size:12px;font-weight:normal;flex-wrap:wrap;">
+                <label class="btn btn-soft" for="gudangFile" style="background:#fef3e2;color:#b45309;font-size:12px;padding:4px 10px;">Workbook gabungan</label>
+                <input type="file" id="gudangFile" accept=".xlsx,.xls" style="display:none;">
+                <label class="btn btn-soft" for="gudangDealerFile" style="background:#fef3e2;color:#b45309;font-size:12px;padding:4px 10px;">Sheet Dealer</label>
+                <input type="file" id="gudangDealerFile" accept=".xlsx,.xls" style="display:none;">
+                <label class="btn btn-soft" for="gudangItemFile" style="background:#fef3e2;color:#b45309;font-size:12px;padding:4px 10px;">Sheet Rincian Item</label>
+                <input type="file" id="gudangItemFile" accept=".xlsx,.xls" style="display:none;">
+                <span id="gudangStatus"></span>
+              </span>
+            </h3>
+            <div class="tbl-hint" style="line-height:1.7;">
+              Muat <b>workbook gabungan</b> (berisi sheet <code>Dealer</code> &amp; <code>Rincian Item</code>), atau muat kedua sheet terpisah bila berasal dari file berbeda. Semua diproses di browser.
+            </div>
+          </div>
+
+          <div id="gudangEmpty" class="empty-state" style="display:block;">
+            <b>Belum ada data Gudang.</b> Muat workbook Dealer &amp; Rincian Item di atas.
+          </div>
+
+          <div id="gudangContent" style="display:none;">
+            <!-- Integrity / dealer-vs-internal diagnostic -->
+            <div id="gudangWarn" class="tbl-hint" style="margin:0 16px 12px;padding:10px 14px;background:#fdf5ec;border:1px solid #e6c98f;border-radius:10px;color:#7a5a1e;line-height:1.6;display:none;"></div>
+
+            <!-- Filters -->
+            <div class="bo-filters" style="background:#fdf3e6;border-color:#e6c98f;">
+              <div class="bo-f"><label>Dari (GI Date)</label><input type="date" id="gdFrom" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;"></div>
+              <div class="bo-f"><label>Sampai (GI Date)</label><input type="date" id="gdTo" style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:13px;"></div>
+              <div class="bo-f"><label>Rentang cepat</label>
+                <span class="toggle" id="gdQuick">
+                  <button class="tg" data-q="today">Today</button>
+                  <button class="tg" data-q="7">7d</button>
+                  <button class="tg" data-q="30">30d</button>
+                  <button class="tg" data-q="mtd">MTD</button>
+                  <button class="tg active" data-q="all">All</button>
+                </span>
+              </div>
+              <div class="bo-f"><label>Tampilkan</label><select id="gdType"><option value="dealer">Dealer saja</option><option value="all">Semua (+ internal)</option><option value="internal">Internal saja</option></select></div>
+              <div class="bo-f"><label>Salesman</label><select id="gdSales"><option value="">Semua</option></select></div>
+              <div class="bo-f"><label>Kategori</label><select id="gdCat"><option value="">Semua</option></select></div>
+              <div class="bo-f"><label>Customer</label><select id="gdCust"><option value="">Semua</option></select></div>
+              <button class="bo-reset" id="gdReset" style="border-color:#b45309;color:#b45309;">Reset</button>
+            </div>
+
+            <div class="kpi-grid kpi-4" id="gudangKpi" style="margin-bottom:6px;"></div>
+            <div class="kpi-grid kpi-3" id="gudangKpi2" style="margin-bottom:6px;"></div>
+            <div class="tbl-hint" id="gdPpNote" style="margin:0 16px 12px;"></div>
+
+            <div class="chart-grid">
+              <div class="chart-box"><h3>Trend Delivery per Date</h3><div class="canvas-wrap"><canvas id="gdTrend"></canvas></div></div>
+              <div class="chart-box"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span>Top 10</span>
+                <select id="gdTopDim" style="font-size:11px;padding:3px 7px;border:1px solid var(--line);border-radius:6px;">
+                  <option value="cust">Customer</option>
+                  <option value="cat">Kategori</option>
+                  <option value="sales">Salesman</option>
+                </select></h3><div class="canvas-wrap"><canvas id="gdTop"></canvas></div></div>
+            </div>
+
+            <div class="chart-box full">
+              <div class="bo-subtabs" id="gdTabs" style="border-color:#e6c98f;">
+                <button class="bo-subtab active" data-gd="cust" style="color:#b45309;">Per Customer</button>
+                <button class="bo-subtab" data-gd="cat">Per Kategori Product</button>
+                <button class="bo-subtab" data-gd="sales">Per Salesman</button>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0 6px;">
+                <span class="tbl-hint" id="gdCaption"></span>
+                <span style="display:flex;gap:8px;">
+                  <input class="tbl-search" id="gdSearch" placeholder="🔍 cari…">
+                  <button class="btn btn-soft" id="gdCsv" style="font-size:12px;padding:5px 12px;background:#fef3e2;color:#b45309;">Download CSV</button>
+                </span>
+              </div>
+              <div id="gudangSummaryTable" class="dtable"></div>
+              <div class="tbl-hint" style="margin-top:10px;">Klik baris mana pun untuk melihat rincian per-delivery.</div>
+            </div>
+          </div>
+        </div><!-- /bo-subpanel[gudang] -->
       </div>
     </div>
   </div>
@@ -1241,6 +1370,7 @@ let BO_TREND_METRIC = "open"; // open | supply | both
 let BO_FILTERS = {year:"", period:"", city:"", product:"", orderTy:"", salesman:"", compare:""};
 // BO custom date ranges (feature: date comparison filter in BO tab)
 let BO_MAIN_RANGE = { on:false, from:"", to:"" };
+let BO_LAST_SPAN = "";   // tracks the data span so stale date filters can be cleared
 let BO_CMP_RANGE  = { on:false, from:"", to:"" };
 let BO_FILTERS_READY = false;
 let BO_CHART_MODE = {boArea:"value", boProduct:"value", boCustomer:"value", boSalesman:"value", boOrderTy:"value"};
@@ -1540,7 +1670,6 @@ function uploadTargetFile(file, side, level, msgEl){
   const apply=(text)=>{
     const map=ingestEntityTargetsText(text);
     if(!map.size){ msgEl.innerHTML="<span style='color:var(--red)'>Tidak terbaca. Pastikan kolom pertama nama & ada kolom bulan (2025-01 dst) berisi angka.</span>"; return; }
-    // salesman uses the same ingest but stores per-side
     if(side==="omz"){
       if(level==="salesman"){ KPI_TARGETS=mergeTargetMap(KPI_TARGETS,map,true); TARGETS_LOADED=true; }
       else if(level==="product"){ PRODUCT_TARGETS=map; PRODUCT_TARGETS_LOADED=true; }
@@ -1823,6 +1952,57 @@ function ingestProduct(rows){
   return n>0 ? n : false;
 }
 
+// ---- Masterlist Part: Part No -> Mat.Grp (+ optional Description) ----
+// Lets stock files WITHOUT a Mat.Grp column still be grouped: the group is
+// looked up from the part number instead.
+let PART_GRP_MAP = {};    // "PART" -> "MATGRP"
+let PART_DESC_MAP = {};   // "PART" -> "DESCRIPTION" (optional fallback)
+function normPart(v){ return String(v==null?"":v).trim().toUpperCase(); }
+function ingestMasterlist(rows){
+  if(!rows||!rows.length) return false;
+  let n=0;
+  for(const row of rows){
+    // Part Number SAP is the key that matches the stock files' Material Number.
+    const part=pick(row,"Part Number SAP","Part No SAP","PN SAP","Material Number","Material No","Part No","Part Number","PartNo","Material","Part");
+    const grp =pick(row,"Material Group","Mat.Grp","Mat Grp","MatGrp","Mat Group","Mat Grup","Matl group","Group","Grup","Code","Kode");
+    const desc=pick(row,"Part Description","Description","Desc","Material Desc","Nama");
+    // Optional: the same masterlist can also feed the product-name maps.
+    const pName=pick(row,"PRODUCT","Product","Nama Produk");
+    const pGrp =pick(row,"PRODUCT GROUP","Product Group","Product Grup");
+    if(grp!==undefined && String(grp).trim()!==""){
+      const gk=String(grp).trim();
+      if(pGrp!==undefined && String(pGrp).trim()!=="" && PRODUCT_MAP[gk]===undefined) PRODUCT_MAP[gk]=String(pGrp).trim();
+      if(pName!==undefined && String(pName).trim()!=="" && PRODUCT_NAME_MAP[gk]===undefined) PRODUCT_NAME_MAP[gk]=String(pName).trim();
+    }
+    if(part===undefined || normPart(part)==="") continue;
+    const key=normPart(part);
+    if(grp!==undefined && String(grp).trim()!==""){ PART_GRP_MAP[key]=String(grp).trim(); n++; }
+    if(desc!==undefined && String(desc).trim()!==""){ PART_DESC_MAP[key]=String(desc).trim(); }
+  }
+  return n>0 ? n : false;
+}
+// Fill Mat.Grp from the masterlist for any stock row that lacks it.
+function applyMasterlistToStock(){
+  if(!Object.keys(PART_GRP_MAP).length) return 0;
+  let filled=0;
+  const fix=(rows)=>{
+    for(const r of rows){
+      const g=r["Mat.Grp"];
+      if(g==null || String(g).trim()===""){
+        const k=normPart(r["Material Number"]);
+        if(PART_GRP_MAP[k]){ r["Mat.Grp"]=PART_GRP_MAP[k]; filled++; }
+      }
+      const d=r["Description"];
+      if((d==null || String(d).trim()==="")){
+        const k=normPart(r["Material Number"]);
+        if(PART_DESC_MAP[k]) r["Description"]=PART_DESC_MAP[k];
+      }
+    }
+  };
+  fix(STOCK_1000); fix(STOCK_6000); fix(STOCK_6800);
+  return filled;
+}
+
 // Offline build: nothing loads from the network. Targets and product/cgrp
 // additions come from user uploads in the UI instead. Kept as a no-op so any
 // existing callers remain harmless.
@@ -1898,6 +2078,14 @@ const STOCK_ALIASES = {
   "900":"900","in transit":"900","intransit":"900","in-transit":"900",
   "902":"902","receiving":"902"
 };
+// Mat.Grp is only strictly required when no Part-No masterlist is loaded;
+// with a masterlist the group is resolved from Material Number instead.
+const STOCK_REQUIRED_BASE = ["Material Number","Stock"];
+function stockRequiredCols(){
+  const req=[...STOCK_REQUIRED_BASE];
+  if(!Object.keys(PART_GRP_MAP).length) req.push("Mat.Grp");
+  return req;
+}
 const STOCK_REQUIRED = ["Mat.Grp","Material Number","Description","Stock"];
 
 // Read one stock source (1000 | 6000 | 6800). Stores rows in the matching global.
@@ -1911,13 +2099,14 @@ function handleStockFile(evt, src){
       const g=r["Mat.Grp"], m=r["Material Number"];
       return (g!=null && String(g).trim()!=="") || (m!=null && String(m).trim()!=="");
     });
-    if(!rows.length){ setStockStatus("File "+label+" kosong / tak ada Mat.Grp.", true); return; }
+    if(!rows.length){ setStockStatus("File "+label+" kosong / tak ada Part No.", true); return; }
     const headers=Object.keys(rows[0]);
-    const missing=STOCK_REQUIRED.filter(h=>!headers.includes(h));
+    const missing=stockRequiredCols().filter(h=>!headers.includes(h));
     if(missing.length){ setStockStatus("Kolom "+label+" kurang: "+missing.join(", "), true); return; }
     if(src==="1000") STOCK_1000=rows;
     else if(src==="6000") STOCK_6000=rows;
     else STOCK_6800=rows;
+    applyMasterlistToStock();
     renderStockStageStatus();
     // if dashboard already open (adding data later), rebuild immediately
     if(document.getElementById('uploader').style.display==='none'){ STOCK_LOADED=hasAnyStock(); renderStock(); configureNav(); }
@@ -1977,8 +2166,16 @@ function buildStockIndex(){
     for(const r of rows){
       const part=keyOf(r);
       const e=get(part);
-      if(!e.grp){ const g=r["Mat.Grp"]; if(g!=null && String(g).trim()!=="") e.grp=String(g).trim(); }
-      if(!e.desc){ const d=r["Description"]; if(d!=null && String(d).trim()!=="") e.desc=String(d).trim(); }
+      if(!e.grp){
+        const g=r["Mat.Grp"];
+        if(g!=null && String(g).trim()!=="") e.grp=String(g).trim();
+        else { const mg=PART_GRP_MAP[normPart(r["Material Number"])]; if(mg) e.grp=mg; }
+      }
+      if(!e.desc){
+        const d=r["Description"];
+        if(d!=null && String(d).trim()!=="") e.desc=String(d).trim();
+        else { const md=PART_DESC_MAP[normPart(r["Material Number"])]; if(md) e.desc=md; }
+      }
       assign(e, r);
     }
   };
@@ -1992,15 +2189,107 @@ function buildStockIndex(){
 // with de-duplication so overlapping rows don't double count.
 let BO_BASE_STAGED=null, BO_NEW_STAGED=null;
 // A BO line's identity for dedup.
-function boRowKey(r){
-  return [r["Order No"], r["Order Date"], r["Mat Group"], r["Customer Name"],
-    r["Order Qty"], r["Supply Qty"], r["Open Qty"]].map(x=>String(x==null?"":x).trim()).join("|");
+// A BO line's identity for dedup.
+// Built from EVERY column present in the row (sorted for stability). Two rows
+// are duplicates only when all their fields are identical — this is the safe
+// definition: it can never merge away a genuinely distinct order line.
+// (An earlier version used a hand-picked subset and silently dropped real lines
+// that shared those few fields, which shrank totals when merging files.)
+// Holds the rows skipped as duplicates during the last merge, so the user can
+// inspect exactly what was dropped instead of only seeing a count.
+let DUP_LOG = { omzet:[], bo:[] };
+
+// Show a modal listing the skipped duplicate rows, with a CSV download.
+function showDuplicates(which){
+  const list = which==="bo" ? DUP_LOG.bo : DUP_LOG.omzet;
+  const title = which==="bo" ? "Duplikat Back Order" : "Duplikat Omzet";
+  let modal=document.getElementById('dupModal');
+  if(!modal){
+    modal=document.createElement('div');
+    modal.id='dupModal';
+    modal.style.cssText="position:fixed;inset:0;z-index:10000;background:rgba(11,42,74,.5);overflow:auto;";
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e=>{ if(e.target===modal) modal.style.display='none'; });
+  }
+  if(!list.length){
+    modal.innerHTML=`<div style="max-width:560px;margin:12vh auto;background:#fff;border-radius:14px;padding:26px;">
+      <h3 style="margin:0 0 8px;color:var(--blue);">${title}</h3>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 16px;">Tidak ada baris duplikat pada penggabungan terakhir.</p>
+      <div style="text-align:right;"><button class="btn" onclick="document.getElementById('dupModal').style.display='none'">Tutup</button></div></div>`;
+    modal.style.display='block'; return;
+  }
+  // columns to show: union of keys from the first few rows
+  const cols=[...new Set(list.slice(0,50).flatMap(d=>Object.keys(d.row)))];
+  const preferred=["Order No","Bill.doc.","Order Date","Created on Bill","Customer Name","Salesman",
+    "Mat Group","Matl group","Material","Order Qty","Quantity","Supply Qty","Open Qty",
+    "Net Order(exc)","Net Supply(exc)","Net Amount"];
+  const showCols=[...preferred.filter(c=>cols.includes(c)), ...cols.filter(c=>!preferred.includes(c))].slice(0,10);
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rowsHtml=list.slice(0,500).map((d,i)=>
+    `<tr><td style="color:var(--muted);">${i+1}</td>`+
+    showCols.map(c=>`<td>${esc(d.row[c])}</td>`).join("")+`</tr>`).join("");
+  modal.innerHTML=`
+   <div style="max-width:1100px;margin:5vh auto;background:#fff;border-radius:14px;padding:24px 26px;">
+     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+       <h3 style="margin:0;color:var(--blue);">${title} — ${list.length.toLocaleString()} baris dilewati</h3>
+       <span style="cursor:pointer;font-size:24px;color:var(--muted);" onclick="document.getElementById('dupModal').style.display='none'">&times;</span>
+     </div>
+     <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">
+       Baris berikut ada di file <b>bulan baru</b> tetapi <b>persis sama</b> dengan baris yang sudah ada di database
+       (semua kolom identik), jadi tidak dihitung dua kali. Jika ada yang seharusnya berbeda, periksa file sumbernya.
+       ${list.length>500?"<br><b>Menampilkan 500 pertama.</b> Unduh CSV untuk daftar lengkap.":""}
+     </p>
+     <div style="margin-bottom:12px;"><button class="btn" id="dupDl" style="padding:8px 18px;font-size:13px;">⬇ Unduh daftar duplikat (CSV)</button></div>
+     <div style="max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:8px;">
+       <table style="width:100%;border-collapse:collapse;font-size:12px;">
+         <thead><tr style="background:var(--blue);color:#fff;position:sticky;top:0;">
+           <th style="padding:7px 9px;text-align:left;">#</th>
+           ${showCols.map(c=>`<th style="padding:7px 9px;text-align:left;white-space:nowrap;">${esc(c)}</th>`).join("")}
+         </tr></thead>
+         <tbody>${rowsHtml}</tbody>
+       </table>
+     </div>
+   </div>`;
+  modal.style.display='block';
+  const dl=document.getElementById('dupDl');
+  if(dl) dl.addEventListener('click', ()=>{
+    const allCols=[...new Set(list.flatMap(d=>Object.keys(d.row)))];
+    const cell=v=>{ const s=String(v==null?"":v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+    const lines=[allCols.join(",")].concat(list.map(d=>allCols.map(c=>cell(d.row[c])).join(",")));
+    const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"});
+    const url=URL.createObjectURL(blob); const a=document.createElement('a');
+    a.href=url; a.download="duplikat_"+which+".csv"; document.body.appendChild(a); a.click();
+    document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
 }
+
+function rowFingerprint(r){
+  const keys=Object.keys(r).sort();
+  const parts=[];
+  for(const k of keys){
+    const v=r[k];
+    if(v===null||v===undefined) { parts.push(k+"="); continue; }
+    parts.push(k+"="+String(v).trim());
+  }
+  return parts.join("|");
+}
+function boRowKey(r){ return rowFingerprint(r); }
+// Merge the latest-month rows onto the database.
+// RULE (important): a new row is skipped ONLY when it already exists in the
+// DATABASE. Repeats that occur *within* the new file are kept as-is, because
+// the same order line can legitimately appear more than once in an export.
+// (Previously new rows were also compared against each other, which deleted
+// genuine repeats and made "July alone" differ from "database + July".)
 function mergeBORows(base, nw){
-  const seen=new Set(); for(const r of base) seen.add(boRowKey(r));
-  const out=base.slice(); let added=0, dup=0;
-  for(const r of nw){ const k=boRowKey(r); if(seen.has(k)){dup++;continue;} seen.add(k); out.push(r); added++; }
-  return {rows:out, added, duplicates:dup};
+  const inBase=new Map(); for(const r of base) inBase.set(boRowKey(r), r);
+  const out=base.slice(); let added=0; const dupRows=[];
+  for(const r of nw){
+    const k=boRowKey(r);
+    if(inBase.has(k)){ dupRows.push({row:r, matched:inBase.get(k)}); continue; }
+    out.push(r); added++;   // note: do NOT add to inBase — internal repeats stay
+  }
+  DUP_LOG.bo=dupRows;   // keep for inspection
+  return {rows:out, added, duplicates:dupRows.length};
 }
 
 function handleBOFile(evt, slot){
@@ -2055,7 +2344,10 @@ function commitBO(){
   if(BO_BASE_STAGED && BO_NEW_STAGED){
     const m=mergeBORows(BO_BASE_STAGED.rows, BO_NEW_STAGED.rows);
     BO_RAW=m.rows; BO_LOADED=true;
-    note="Database + bulan baru: +"+m.added.toLocaleString()+" baris, "+m.duplicates.toLocaleString()+" duplikat dilewati";
+    note="Database + bulan baru: +"+m.added.toLocaleString()+" baris, "+
+      (m.duplicates>0
+        ? "<a href='#' onclick=\"showDuplicates('bo');return false;\" style='color:inherit;text-decoration:underline;font-weight:700;'>"+m.duplicates.toLocaleString()+" duplikat dilewati (lihat)</a>"
+        : "0 duplikat dilewati");
   }else if(BO_BASE_STAGED){ BO_RAW=BO_BASE_STAGED.rows; BO_LOADED=true; }
   else if(BO_NEW_STAGED){ BO_RAW=BO_NEW_STAGED.rows; BO_LOADED=true; }
   return note;
@@ -2066,7 +2358,12 @@ function renderBOStageStatus(){
   const parts=[];
   if(BO_BASE_STAGED) parts.push("✓ Database: "+BO_BASE_STAGED.rows.length.toLocaleString()+" baris");
   if(BO_NEW_STAGED)  parts.push("✓ Bulan baru: "+BO_NEW_STAGED.rows.length.toLocaleString()+" baris");
-  st.innerHTML = parts.length ? "<span style='color:#B0413E;font-weight:600;'>"+parts.join(" &nbsp;·&nbsp; ")+" siap</span>" : "";
+  let extra="";
+  if(DUP_LOG.bo && DUP_LOG.bo.length){
+    extra=" <a href='#' onclick=\"showDuplicates('bo');return false;\" style='font-weight:600;color:#B0413E;'>("+
+      DUP_LOG.bo.length.toLocaleString()+" duplikat — lihat)</a>";
+  }
+  st.innerHTML = parts.length ? "<span style='color:#B0413E;font-weight:600;'>"+parts.join(" &nbsp;·&nbsp; ")+" siap</span>"+extra : "";
 }
 
 // BO value/qty helpers
@@ -2098,29 +2395,29 @@ let UPLOAD_MODE="replace";     // "replace" | "append"
 // its billing document + material group + date + quantity + net amount. Using
 // several fields guards against collisions when one Bill.doc. spans many product
 // lines. Falls back gracefully when optional fields are missing.
-function omzetRowKey(r){
-  const bill = String(r["Bill.doc."]??"").trim();
-  const matl = String(r["Matl group"]??"").trim();
-  const date = anyToYMD(billDate(r))||"";
-  const qty  = String(r["Quantity"]??"").trim();
-  const net  = String(r["Net Amount"]??"").trim();
-  const cust = String(r["Customer Name"]??"").trim();
-  return bill+"|"+matl+"|"+date+"|"+qty+"|"+net+"|"+cust;
-}
+// A row's identity for de-duplication.
+// Uses the full-row fingerprint (all columns) so two rows count as duplicates
+// only when every field matches. A hand-picked subset risked collapsing
+// legitimately different billing lines and shrinking totals on merge.
+function omzetRowKey(r){ return rowFingerprint(r); }
 
 // Merge newRows onto baseRows, skipping any newRow whose key already exists.
 // Returns {rows, added, duplicates}.
+// Merge the latest-month rows onto the database.
+// Same rule as BO: skip a new row only if it already exists in the DATABASE.
+// Repeats inside the new file itself are preserved.
 function mergeOmzetRows(baseRows, newRows){
-  const seen=new Set();
-  for(const r of baseRows) seen.add(omzetRowKey(r));
+  const inBase=new Map();
+  for(const r of baseRows) inBase.set(omzetRowKey(r), r);
   const out=baseRows.slice();
-  let added=0, dup=0;
+  let added=0; const dupRows=[];
   for(const r of newRows){
     const k=omzetRowKey(r);
-    if(seen.has(k)){ dup++; continue; }
-    seen.add(k); out.push(r); added++;
+    if(inBase.has(k)){ dupRows.push({row:r, matched:inBase.get(k)}); continue; }
+    out.push(r); added++;   // internal repeats kept
   }
-  return {rows:out, added, duplicates:dup};
+  DUP_LOG.omzet=dupRows;   // keep for inspection
+  return {rows:out, added, duplicates:dupRows.length};
 }
 
 // Offline build: historical database comes from a file upload on the front page,
@@ -2257,6 +2554,8 @@ function renderOmzetStageStatus(){
 // ===================================================================
 const GS_BOXES = [
   // [textareaId, kind, meta]
+  // Masterlist first: it supplies Mat.Grp for stock files that lack the column.
+  ["gsMasterlist","masterlist",{}],
   ["gsOmzBase","omzet",{slot:"base"}],
   ["gsOmzNew","omzet",{slot:"new"}],
   ["gsBoBase","bo",{slot:"base"}],
@@ -2264,6 +2563,7 @@ const GS_BOXES = [
   ["gsStock1000","stock",{src:"1000"}],
   ["gsStock6000","stock",{src:"6000"}],
   ["gsStock6800","stock",{src:"6800"}],
+  ["gsGudang","gudang",{}],
   ["gsOmzTgtSalesman","target",{side:"omz",level:"salesman"}],
   ["gsOmzTgtProduct","target",{side:"omz",level:"product"}],
   ["gsOmzTgtDealer","target",{side:"omz",level:"dealer"}],
@@ -2275,8 +2575,34 @@ const GS_BOXES = [
 ];
 const GS_STORAGE_KEY = "salesDashboard.gsLinks.v1";
 
+// Google Sheets links come in several shapes. Normalize the common ones to a
+// CSV export URL so a pasted "pubhtml" or "/edit#gid=" link still works.
+function gsNormalizeUrl(u){
+  try{
+    let s=String(u).trim();
+    // published link ending in /pubhtml -> /pub?...output=csv
+    if(/\/pubhtml/i.test(s)){
+      const gid=(s.match(/[?&]gid=([0-9]+)/)||[])[1];
+      s=s.replace(/\/pubhtml.*$/i, "/pub");
+      s+="?"+(gid?("gid="+gid+"&"):"")+"single=true&output=csv";
+      return s;
+    }
+    // published /pub link without an output param
+    if(/\/pub(\?|$)/i.test(s) && !/output=csv/i.test(s)){
+      return s + (s.includes("?")?"&":"?") + "single=true&output=csv";
+    }
+    // normal /edit link -> gviz csv export
+    const m=s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+    if(m && /\/edit/i.test(s)){
+      const gid=(s.match(/[#&?]gid=([0-9]+)/)||[])[1];
+      return "https://docs.google.com/spreadsheets/d/"+m[1]+"/export?format=csv"+(gid?("&gid="+gid):"");
+    }
+    return s;
+  }catch(e){ return u; }
+}
+
 function gsParseLinks(text){
-  return String(text||"").split(/[\n,]+/).map(s=>s.trim()).filter(Boolean);
+  return String(text||"").split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map(gsNormalizeUrl);
 }
 // Fetch a URL as CSV text. On an https host, published CSV links work directly.
 async function gsFetchText(url){
@@ -2336,8 +2662,9 @@ async function gsProcessBox(boxId, kind, meta){
       renderBOStageStatus();
     }else if(kind==="stock"){
       const rows=(await gsFetchBoxRows(links, STOCK_ALIASES)).filter(r=>{ const g=r["Mat.Grp"], m=r["Material Number"]; return (g!=null&&String(g).trim()!=="")||(m!=null&&String(m).trim()!==""); });
-      if(!rows.length) throw new Error("tak ada baris valid (cek Mat.Grp)");
+      if(!rows.length) throw new Error("tak ada baris valid (cek Part No / Mat.Grp)");
       if(meta.src==="1000") STOCK_1000=rows; else if(meta.src==="6000") STOCK_6000=rows; else STOCK_6800=rows;
+      applyMasterlistToStock();
       renderStockStageStatus();
     }else if(kind==="target"){
       let text=""; // targets ingest from text; concatenate multiple links
@@ -2347,6 +2674,21 @@ async function gsProcessBox(boxId, kind, meta){
       const rows=await gsFetchBoxRows(links, {});
       const n=ingestProduct(rows);
       gsSetMsg(msgId, n? "<span style='color:#1a7a4c;font-weight:600;'>✓ "+n+" pemetaan produk</span>" : "<span style='color:var(--red)'>tak ada baris valid</span>");
+      return {touched:true};
+    }else if(kind==="gudang"){
+      // Delivery dashboard needs BOTH sheets. A single CSV link is treated as the
+      // Rincian Item sheet; Dealer must be provided via the .xlsx workbook upload.
+      const rows=await gsFetchBoxRows(links, {});
+      ingestGudang(rows);   // populates GD_ITEMS + GUDANG_RAW alias
+      if(!GD_ITEMS.length) throw new Error("tak ada baris valid (cek kolom Delivery / Material / Amount Delivery)");
+      gsSetMsg(msgId, "<span style='color:#b45309;font-weight:600;'>✓ "+intFmt(GD_ITEMS.length)+" baris item — muat juga sheet Dealer via workbook .xlsx</span>");
+      try{ gdActivateIfReady(); renderGudang(); updateBOSubtabsVisibility(); }catch(e){}
+      return {touched:true};
+    }else if(kind==="masterlist"){
+      const rows=await gsFetchBoxRows(links, {});
+      const n=ingestMasterlist(rows);
+      if(n) applyMasterlistToStock();   // backfill anything already loaded
+      gsSetMsg(msgId, n? "<span style='color:#1a7a4c;font-weight:600;'>✓ "+n+" part → Mat.Grp</span>" : "<span style='color:var(--red)'>tak ada baris valid (butuh kolom Part No + Mat.Grp)</span>");
       return {touched:true};
     }else if(kind==="cgrp"){
       const rows=await gsFetchBoxRows(links, {});
@@ -2464,7 +2806,10 @@ function submitDashboard(){
     if(OMZET_BASE_STAGED && OMZET_NEW_STAGED){
       const m=mergeOmzetRows(OMZET_BASE_STAGED.rows, OMZET_NEW_STAGED.rows);
       RAW=m.rows; BASE_ROWS=m.rows; BASE_LOADED=true;
-      mergeNote=" · Database + bulan baru: +"+m.added.toLocaleString()+" baris baru, "+m.duplicates.toLocaleString()+" duplikat dilewati";
+      mergeNote=" · Database + bulan baru: +"+m.added.toLocaleString()+" baris baru, "+
+        (m.duplicates>0
+          ? "<a href='#' onclick=\"showDuplicates('omzet');return false;\" style='color:inherit;text-decoration:underline;font-weight:700;'>"+m.duplicates.toLocaleString()+" duplikat dilewati (lihat)</a>"
+          : "0 duplikat dilewati");
       omzetName=OMZET_BASE_STAGED.fileName+" + "+OMZET_NEW_STAGED.fileName;
       omzetSheet=OMZET_BASE_STAGED.sheetName; dropped=OMZET_BASE_STAGED.dropped+OMZET_NEW_STAGED.dropped;
     }else if(OMZET_BASE_STAGED){
@@ -2569,6 +2914,21 @@ function setupBOFilters(){
   if(!BO_RAW.length) return;
   const days=[...new Set(BO_RAW.map(r=>anyToYMD(boDate(r))).filter(Boolean))].sort();
   const years=[...new Set(days.map(d=>d.slice(0,4)))].sort();
+
+  // --- Guard against STALE date filters after new data is added -------------
+  // If the user had filtered to e.g. year 2026 / July, then uploads the older
+  // database (2025...), the old filter would silently hide all the new rows.
+  // Whenever the available span changes, drop date filters that no longer make
+  // sense so the freshly-added data is actually visible.
+  const spanKey = years.join(",")+"|"+(days[0]||"")+"|"+(days[days.length-1]||"");
+  if(BO_LAST_SPAN && BO_LAST_SPAN!==spanKey){
+    BO_FILTERS.year=""; BO_FILTERS.period="";
+    BO_MAIN_RANGE={on:false,from:"",to:""};
+    const mf=document.getElementById('boMainFrom'), mt=document.getElementById('boMainTo');
+    if(mf) mf.value=""; if(mt) mt.value="";
+  }
+  BO_LAST_SPAN=spanKey;
+
   const cities=[...new Set(BO_RAW.map(boAreaName))].sort();
   const prods=[...new Set(BO_RAW.map(r=>productName(r["Mat Group"])))].sort();
   const otys=[...new Set(BO_RAW.map(r=>String(r["Order Ty"]||"(kosong)").trim()))].sort();
@@ -2576,6 +2936,8 @@ function setupBOFilters(){
 
   const yearSel=document.getElementById('boYear');
   yearSel.innerHTML='<option value="">Semua tahun</option>'+years.map(y=>`<option value="${y}">${y}</option>`).join("");
+  if(BO_FILTERS.year && years.includes(BO_FILTERS.year)) yearSel.value=BO_FILTERS.year;
+  else { BO_FILTERS.year=""; yearSel.value=""; }
   fillBOPeriod();  // period depends on year
   const opt=(arr,all)=> `<option value="">${all}</option>`+arr.map(v=>`<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
   document.getElementById('boCity').innerHTML=opt(cities,"Semua city");
@@ -2649,7 +3011,9 @@ function fillBOPeriod(){
     opts+=months.map(m=>`<option value="${m}">${ymToLabel(m)}</option>`).join("");
   }
   sel.innerHTML=opts;
-  if(BO_FILTERS.period) sel.value=BO_FILTERS.period;
+  // only re-apply the previous period if it still exists in the new option list
+  if(BO_FILTERS.period && [...sel.options].some(o=>o.value===BO_FILTERS.period)) sel.value=BO_FILTERS.period;
+  else { BO_FILTERS.period=""; sel.value=""; }
 }
 
 // ---- Adaptive date filter: year buttons + month dropdown (or day picker if single month) ----
@@ -3224,6 +3588,7 @@ wireMultiToggle(['tvaMetricNet','tvaMetricQty'], m=>TVA_METRIC=m, ()=>renderTarg
 // BO Target vs Actual level/metric toggles (separate state: BO_TVA_LEVEL / BO_TVA_METRIC)
 wireMultiToggle(['boTvaLvlSalesman','boTvaLvlProduct','boTvaLvlDealer'], m=>BO_TVA_LEVEL=m, ()=>renderBOTargetVsActual(BO_CURRENT));
 wireMultiToggle(['boTvaMetricNet','boTvaMetricQty'], m=>BO_TVA_METRIC=m, ()=>renderBOTargetVsActual(BO_CURRENT));
+wireMultiToggle(['boTvaSrcOrder','boTvaSrcSupply'], m=>BO_TVA_SOURCE=m, ()=>renderBOTargetVsActual(BO_CURRENT));
 
 // ---- Target upload inputs (6): Omzet {salesman,product,dealer} + BO {salesman,product,dealer} ----
 (function wireTargetUploads(){
@@ -3307,6 +3672,7 @@ function applyAndRenderAll(){
   else if(CURRENT_TAB==="customer") renderCustomer(rows);
   else if(CURRENT_TAB==="salesman") renderSalesman(rows);
   else if(CURRENT_TAB==="financial") renderFinancial(rows);
+  else if(CURRENT_TAB==="targets") renderTargetVsActual(rows);
 }
 
 function updateSummary(matchCount){
@@ -3498,7 +3864,6 @@ function renderOverview(rows){
   }
   barInto('ovCity', groupSumFn(rows, regionName, "Net Amount"), 10, 0);
   barInto('ovCust', groupSumFn(rows, r=>fieldVal(r,"Customer Name"), "Net Amount"), 10, 0);
-  renderTargetVsActual(rows);
 }
 
 // ================= Target vs Actual (feature 3) ========================
@@ -3712,7 +4077,7 @@ function renderTargetVsActual(rows){
 }
 
 // ---- BO Target vs Actual (separate stores, BO metric fields) ----
-let BO_TVA_LEVEL="salesman", BO_TVA_METRIC="net";
+let BO_TVA_LEVEL="salesman", BO_TVA_METRIC="net", BO_TVA_SOURCE="order";
 function boTvaSelectedMonths(){
   // reuse the BO main selection months; fall back to all present months
   const m=boSelectedMonths();
@@ -3730,7 +4095,14 @@ function renderBOTargetVsActual(rows){
   rows = rows && rows.length ? rows : (BO_CURRENT && BO_CURRENT.length ? BO_CURRENT : BO_RAW);
 
   const level=BO_TVA_LEVEL, isQty=BO_TVA_METRIC==="qty";
-  const valField = isQty ? "Order Qty" : "Net Order(exc)";
+  const isSupply = BO_TVA_SOURCE==="supply";
+  // Actual field = Source (Order/Supply) × Metric (Net Rp / Qty)
+  //   Order + Net  -> Net Order(exc)     Order + Qty  -> Order Qty
+  //   Supply + Net -> Net Supply(exc)    Supply + Qty -> Supply Qty
+  const valField = isSupply
+      ? (isQty ? "Supply Qty" : "Net Supply(exc)")
+      : (isQty ? "Order Qty"  : "Net Order(exc)");
+  const srcLabel = isSupply ? "Supply" : "Order";
   const fmt=(x)=> isQty? intFmt(x)+" unit" : kFmt(x);
   const months=boTvaSelectedMonths();
 
@@ -3743,7 +4115,8 @@ function renderBOTargetVsActual(rows){
   const s=tvaStores("bo");
   const targetsAvailable = loadedFor(s, level);
   const levelLabel = level==="salesman"?"Salesman":level==="product"?"Product":"Dealer";
-  scopeNote.textContent = (months.length? months.map(ymToLabel).join(", ") : "semua periode")
+  scopeNote.textContent = "Actual: "+srcLabel+" "+(isQty?"Qty":"Net")+" · "
+    + (months.length? months.map(ymToLabel).join(", ") : "semua periode")
     + (targetsAvailable? "" : " · target "+levelLabel+" BO belum diupload");
 
   let totActual=0; for(const v of actual.values()) totActual+=v;
@@ -3762,7 +4135,7 @@ function renderBOTargetVsActual(rows){
   const bar=(ratio,color)=>{ const pct=ratio===null?0:Math.max(0,Math.min(100,ratio*100));
     return `<div class="ach-bar"><span style="width:${pct.toFixed(1)}%;background:${color};"></span></div>`; };
   if(!targetsAvailable || isQty){
-    const why = isQty ? "Target hanya untuk metrik Net Order (Rp)." : "Upload target "+levelLabel+" pada bagian di atas.";
+    const why = isQty ? "Target hanya untuk metrik Net (Rp)." : "Upload target "+levelLabel+" pada bagian di atas.";
     runHost.innerHTML=`<div class="kpi na" style="grid-column:1/-1;">
       <div class="label">🎯 Running Target BO — ${levelLabel}</div>
       <div class="value small">${isQty?"Tidak tersedia untuk Qty":"Target belum diupload"}</div>
@@ -3784,7 +4157,7 @@ function renderBOTargetVsActual(rows){
   rowsData.sort((a,b)=>b.act-a.act);
   const showT = targetsAvailable && !isQty;
   let head=`<table class="tva-table"><thead><tr><th>${levelLabel}</th>`+
-    (showT?`<th>Target Bulanan</th>`:``)+`<th>Actual</th>`+
+    (showT?`<th>Target Bulanan</th>`:``)+`<th>Actual (${srcLabel})</th>`+
     (showT?`<th>Achievement</th><th>Sisa</th><th>Running Target</th><th>Actual vs Running</th><th>Status</th>`:``)+
     `</tr></thead><tbody>`;
   let bodyH="";
@@ -4063,16 +4436,23 @@ function renderSalesman(rows){
     kpiCardText("Top Salesman", top?top[0]:"—", top?kFmt(top[1]):"", "c0")+
     kpiCard("Avg Net / Salesman", kFmt(realCount? [...netByS.entries()].filter(([n])=>!isHepsOut(n)).reduce((a,[,v])=>a+v,0)/realCount : 0), "Tanpa HEPS/OUT", "c2");
 
-  // ranking bar: Net or Qty (toggle), clickable for top 5 products
+  // ranking bar: Net or Qty (toggle), clickable for top 5 products.
+  // Shows the comparison-period overlay when a comparison is selected, matching
+  // the Region / Product / Customer tabs.
   const rankVal = (SM_RANK_MODE==="qty") ? qtyByS : netByS;
   const rankIsQty = (SM_RANK_MODE==="qty");
-  barIntoModeClick('smRank', rankVal, 0, 0, rankIsQty, (smLabel)=>{
+  const cmpRowsSm=getComparisonRows();
+  const cmpMapSm = cmpRowsSm
+    ? groupMap(cmpRowsSm, keyFn, rankIsQty ? "Quantity" : "Net Amount")
+    : null;
+  const lblsSm=selectionLabels();
+  barCompareClick('smRank', rankVal, cmpMapSm, 0, 0, rankIsQty, (smLabel)=>{
     const sub=rows.filter(r=> fieldVal(r,"Salesman")===smLabel);
     showBarDetail('smDetail', smLabel, sub,
       {title:"Top 5 Product", keyFn:r=>productName(r["Matl group"])},
       {title:"Top 5 Customer", keyFn:r=>fieldVal(r,"Customer Name")},
       ["disc","profit"]);
-  });
+  }, lblsSm.cur, lblsSm.cmp);
 
   // distribution donut: Net or Volume toggle
   const distMap = (SM_MODE==="vol") ? qtyByS : netByS;
@@ -5273,27 +5653,62 @@ function boCompareLabel(){
 
 // ================= Stock tab rendering =================
 // Simple static (non-paged) stock summary table.
+// Which summary rows are currently expanded (per host table).
+const STOCK_EXPANDED = { stockGroupTable:new Set(), stockKelompokTable:new Set() };
+
+// Build the inner per-part table shown when a group row is expanded.
+function stockDetailRowsHtml(items){
+  const list=[...items].sort((a,b)=> b.total-a.total);
+  let h="<div class='stk-sub'><table class='stk-subtable'><thead><tr>"+
+    "<th class='lft'>Part No</th><th class='lft'>Description</th>"+
+    "<th>1000</th><th>6000</th><th>6800</th><th>900</th><th>902</th><th>Total</th>"+
+    "</tr></thead><tbody>";
+  for(const p of list){
+    h+="<tr><td class='name'>"+escapeHtml(p.part)+"</td>"+
+       "<td class='name'>"+escapeHtml(p.desc||"")+"</td>"+
+       "<td>"+intFmt(p.s1000)+"</td><td>"+intFmt(p.s6000)+"</td><td>"+intFmt(p.s6800)+"</td>"+
+       "<td>"+intFmt(p.s900)+"</td><td>"+intFmt(p.s902)+"</td><td><b>"+intFmt(p.total)+"</b></td></tr>";
+  }
+  if(!list.length) h+="<tr><td colspan='8' class='name' style='color:var(--muted)'>tidak ada part</td></tr>";
+  h+="</tbody></table></div>";
+  return h;
+}
+
 function stockSummaryTable(hostId, firstColLabel, rowsData){
   const host=document.getElementById(hostId); if(!host) return;
+  const openSet = STOCK_EXPANDED[hostId] || (STOCK_EXPANDED[hostId]=new Set());
   const cols=["1000","6000","6800","900","902","Total"];
-  let h="<table><thead><tr>";
+  let h="<div class='tbl-hint' style='margin-bottom:6px;'>klik baris untuk melihat rincian part</div>";
+  h+="<table><thead><tr>";
   h+="<th class='lft'>"+escapeHtml(firstColLabel)+"</th>";
   cols.forEach(c=> h+="<th>"+c+"</th>");
   h+="</tr></thead><tbody>";
   // sort by Total desc
   const data=[...rowsData].sort((a,b)=> b.total-a.total);
   const tot={s1000:0,s6000:0,s6800:0,s900:0,s902:0,total:0};
-  for(const d of data){
+  data.forEach((d,i)=>{
     tot.s1000+=d.s1000; tot.s6000+=d.s6000; tot.s6800+=d.s6800; tot.s900+=d.s900; tot.s902+=d.s902; tot.total+=d.total;
-    h+="<tr><td class='name'>"+escapeHtml(d.name)+"</td>"+
+    const open=openSet.has(d.name);
+    const caret=open? "▾ " : "▸ ";
+    h+="<tr class='stk-row' data-name='"+escapeHtml(d.name)+"' style='cursor:pointer;'>"+
+       "<td class='name'>"+caret+escapeHtml(d.name)+" <span style='color:var(--muted);font-weight:400;'>("+intFmt((d.items||[]).length)+" part)</span></td>"+
        "<td>"+intFmt(d.s1000)+"</td><td>"+intFmt(d.s6000)+"</td><td>"+intFmt(d.s6800)+"</td>"+
        "<td>"+intFmt(d.s900)+"</td><td>"+intFmt(d.s902)+"</td><td><b>"+intFmt(d.total)+"</b></td></tr>";
-  }
+    if(open){
+      h+="<tr class='stk-detail'><td colspan='7' style='padding:0;background:#fbfdff;'>"+
+         stockDetailRowsHtml(d.items||[])+"</td></tr>";
+    }
+  });
   h+="<tr style='font-weight:700;background:#eef7f0;'><td class='name'>TOTAL</td>"+
      "<td>"+intFmt(tot.s1000)+"</td><td>"+intFmt(tot.s6000)+"</td><td>"+intFmt(tot.s6800)+"</td>"+
      "<td>"+intFmt(tot.s900)+"</td><td>"+intFmt(tot.s902)+"</td><td>"+intFmt(tot.total)+"</td></tr>";
   h+="</tbody></table>";
   host.innerHTML=h;
+  host.querySelectorAll('tr.stk-row').forEach(tr=> tr.addEventListener('click', ()=>{
+    const n=tr.dataset.name;
+    if(openSet.has(n)) openSet.delete(n); else openSet.add(n);
+    stockSummaryTable(hostId, firstColLabel, rowsData);
+  }));
 }
 
 // Aggregate the stock index by a key function (grp -> group / kelompok name).
@@ -5301,9 +5716,11 @@ function aggStockBy(idx, keyFn){
   const m=new Map();
   for(const e of idx.values()){
     const k=keyFn(e.grp);
-    let a=m.get(k); if(!a){ a={name:k, s1000:0, s6000:0, s6800:0, s900:0, s902:0, total:0}; m.set(k,a); }
+    let a=m.get(k); if(!a){ a={name:k, s1000:0, s6000:0, s6800:0, s900:0, s902:0, total:0, items:[]}; m.set(k,a); }
     a.s1000+=e.s1000; a.s6000+=e.s6000; a.s6800+=e.s6800; a.s900+=e.s900; a.s902+=e.s902;
-    a.total+=e.s1000+e.s6000+e.s6800+e.s900+e.s902;
+    const rowTotal=e.s1000+e.s6000+e.s6800+e.s900+e.s902;
+    a.total+=rowTotal;
+    a.items.push({part:e.part, desc:e.desc, s1000:e.s1000, s6000:e.s6000, s6800:e.s6800, s900:e.s900, s902:e.s902, total:rowTotal});
   }
   return [...m.values()];
 }
@@ -6023,12 +6440,506 @@ function updateBOSubtabsVisibility(){
   const btnStock=bar? bar.querySelector('[data-sub="stock"]'):null;
   if(btnBO) btnBO.style.display = hasBO ? '' : 'none';
   if(btnStock) btnStock.style.display = hasStock ? '' : 'none';
-  // Whole bar only useful when there is a choice OR at least stock present
-  if(bar) bar.style.display = (hasBO || hasStock) ? 'flex' : 'none';
+  const btnGud = bar? bar.querySelector('[data-sub="gudang"]') : null;
+  const hasGudang = (typeof GUDANG_RAW!=="undefined") && GUDANG_RAW.length>0;
+  if(btnGud) btnGud.style.display = hasGudang ? '' : 'none';
+  // Whole bar only useful when at least one sub-tab has data
+  if(bar) bar.style.display = (hasBO || hasStock || hasGudang) ? 'flex' : 'none';
   // If current sub-tab is unavailable, fall back to an available one
+  if(BO_SUBTAB==="gudang" && !hasGudang) BO_SUBTAB = hasBO ? "bo" : (hasStock ? "stock" : "bo");
   if(BO_SUBTAB==="bo" && !hasBO && hasStock) BO_SUBTAB="stock";
   if(BO_SUBTAB==="stock" && !hasStock && hasBO) BO_SUBTAB="bo";
 }
+
+/* ==================== TAB GUDANG (Delivery Dashboard) ====================
+   Replaces the old STB pipeline view. Source data = two sheets:
+     Dealer        : Delivery, Pick.reqst, Ship-To, Name of the ship-to party,
+                     C, WM, GI Date, Nilai, Salesman
+     Rincian Item  : Delivery, Item, Pick.reqst, Material, SLoc, WMSts,
+                     GI Date, Delivery Quantity, SU, Amount Delivery, Katpro
+   Shows KPIs, a per-date trend, a Top-10 chart, and three drill-down
+   summaries (per Customer / per Category Product / per Salesman).
+   Kept function names (ingestGudang / renderGudang / wireGudangInput /
+   GUDANG_RAW) so the sub-tab wiring and GSheets loader keep working. */
+let GUDANG_RAW = [];          // normalized item rows, each with .d = matching dealer row
+let GD_DEALER = [], GD_ITEMS = [], GD_BYDELIV = {};
+let GD_FILTERED = [];         // items after filters
+let GD_STATE = { tab:"cust", sort:{key:null,dir:1}, search:"", from:"", to:"", type:"dealer" };
+let GD_CHARTS = {};
+let GD_CURRENT_ROWS = [];
+let GD_FILES = { dealer:"", item:"" };
+
+// ---- small helpers (reuse file-wide num/kFmt/intFmt/escapeHtml/pick) ----
+function gdRp(n){ return kFmt(n); }
+function gdSerialToISO(v){ const d=XLSX.SSF.parse_date_code(v); if(!d) return ""; return d.y+"-"+String(d.m).padStart(2,"0")+"-"+String(d.d).padStart(2,"0"); }
+function gdToISO(v){
+  if(v===null||v===undefined||v==="") return "";
+  if(typeof v==="number") return gdSerialToISO(v);
+  const s=String(v).trim();
+  let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+  if(m){ let y=m[3]; if(y.length===2) y="20"+y; return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0"); }
+  m=s.match(/^(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
+  if(m) return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+  return s;
+}
+function gdDisp(iso){ const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/); return m? m[3]+"/"+m[2]+"/"+m[1] : String(iso||""); }
+function gdPick(row, keys){ for(const k of keys){ for(const rk of Object.keys(row)){ if(rk.trim().toLowerCase()===k.toLowerCase()) return row[rk]; } } return undefined; }
+function gdLoose(row, cs){ for(const rk of Object.keys(row)){ const t=rk.trim().toLowerCase(); if(cs.some(c=>t.includes(c))) return row[rk]; } return undefined; }
+// Classify Ship-To: external dealer (52…) vs internal memo/branch (IB…/IC…)
+function gdCustType(shipto){
+  const s=String(shipto||"").trim().toUpperCase();
+  if(/^IC/.test(s)) return "internal";
+  if(/^IB/.test(s)) return "internal";
+  if(/^52/.test(s)) return "dealer";
+  return s? "dealer" : "blank";
+}
+function gdCanonCat(v){ const s=String(v==null?"":v).replace(/\s+/g," ").trim(); return s? s.toUpperCase() : "(TANPA KATEGORI)"; }
+
+// ---- normalize the two sheets ----
+function gdNormDealer(rows){
+  return rows.map(r=>({
+    delivery:String(gdPick(r,["Delivery"])||"").trim(),
+    pick:String(gdPick(r,["Pick.reqst","Pick reqst"])||gdLoose(r,["pick"])||"").trim(),
+    shipto:String(gdPick(r,["Ship-To","Ship To"])||gdLoose(r,["ship"])||"").trim(),
+    customer:String(gdPick(r,["Name of the ship-to party"])||gdLoose(r,["name of the ship","party"])||"").trim(),
+    giDate:gdToISO(gdPick(r,["GI Date"])||gdLoose(r,["gi date"])),
+    nilai:num(gdPick(r,["Nilai"])||gdLoose(r,["nilai"])),
+    salesman:String(gdPick(r,["Salesman"])||gdLoose(r,["salesman","sales"])||"").trim()
+  })).map(r=>({...r, type:gdCustType(r.shipto)})).filter(r=>r.delivery);
+}
+function gdNormItems(rows){
+  return rows.map(r=>({
+    delivery:String(gdPick(r,["Delivery"])||"").trim(),
+    item:String(gdPick(r,["Item"])||"").trim(),
+    pick:String(gdPick(r,["Pick.reqst","Pick reqst"])||gdLoose(r,["pick"])||"").trim(),
+    material:String(gdPick(r,["Material"])||"").trim(),
+    giDate:gdToISO(gdPick(r,["GI Date"])||gdLoose(r,["gi date"])),
+    qty:num(gdPick(r,["Delivery Quantity"])||gdLoose(r,["delivery quantity","quantity"])),
+    amount:num(gdPick(r,["Amount Delivery"])||gdLoose(r,["amount delivery","amount"])),
+    katpro:gdCanonCat(gdPick(r,["Katpro"])||gdLoose(r,["katpro","kategori","category"]))
+  })).filter(r=>r.delivery);
+}
+
+// ingestGudang kept for GSheets loader compatibility: accepts a flat array and
+// treats it as the Rincian Item sheet (dealer data must come via the workbook).
+function ingestGudang(rows){
+  GD_ITEMS = gdNormItems(rows);
+  gdBuildIndex();
+  return GUDANG_RAW;
+}
+function gdBuildIndex(){
+  GD_BYDELIV = {};
+  GD_DEALER.forEach(d=>{ GD_BYDELIV[d.delivery]=d; });
+  GD_ITEMS.forEach(it=>{ it.d = GD_BYDELIV[it.delivery] || {}; });
+  GUDANG_RAW = GD_ITEMS;  // keep alias populated so visibility checks work
+}
+
+// ---- read a workbook (both sheets) or a single sheet ----
+function gdReadWorkbook(file, cb, setMsg){
+  const rd=new FileReader();
+  rd.onload=e=>{ try{
+    if(typeof XLSX==="undefined"){ setMsg(".xlsx perlu SheetJS.",true); return; }
+    const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array',cellDates:false});
+    cb(wb);
+  }catch(err){ setMsg("gagal baca: "+err.message,true); } };
+  rd.readAsArrayBuffer(file);
+}
+function gdFindSheet(wb, names){
+  for(const n of wb.SheetNames){ if(names.some(x=>n.trim().toLowerCase()===x)) return n; }
+  for(const n of wb.SheetNames){ if(names.some(x=>n.trim().toLowerCase().includes(x))) return n; }
+  return null;
+}
+function gdSetStatus(msg, err){
+  ['gudangStatus','gudangStatusFront'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.innerHTML="<span style='color:"+(err?"var(--red)":"#1a7a4c")+";font-weight:600;'>"+msg+"</span>";
+  });
+}
+function gdActivateIfReady(){
+  if(GD_DEALER.length && GD_ITEMS.length){
+    gdBuildIndex();
+    gdPopulateFilters();
+    gdCheckIntegrity();
+    gdApplyFilters();
+    renderGudang();
+    updateBOSubtabsVisibility();
+  }
+}
+
+// wireGudangInput: kept name. inputId may be any of the gudang file inputs.
+function wireGudangInput(inputId, statusId){
+  const fi=document.getElementById(inputId); if(!fi) return;
+  fi.addEventListener('change',(ev)=>{
+    const f=ev.target.files && ev.target.files[0]; if(!f) return;
+    gdSetStatus("membaca "+f.name+"…");
+    gdReadWorkbook(f, (wb)=>{
+      const role = fi.dataset.gdrole || "combined";
+      if(role==="dealer"){
+        const dn=gdFindSheet(wb,["dealer"])||wb.SheetNames[0];
+        GD_DEALER=gdNormDealer(XLSX.utils.sheet_to_json(wb.Sheets[dn],{defval:""}));
+        GD_FILES.dealer=f.name;
+      }else if(role==="item"){
+        const inm=gdFindSheet(wb,["rincian item","rincian","item"])||wb.SheetNames[0];
+        GD_ITEMS=gdNormItems(XLSX.utils.sheet_to_json(wb.Sheets[inm],{defval:""}));
+        GD_FILES.item=f.name;
+      }else{ // combined
+        const dn=gdFindSheet(wb,["dealer"]), inm=gdFindSheet(wb,["rincian item","rincian","item"]);
+        if(!dn||!inm){ gdSetStatus("Sheet Dealer / Rincian Item tak ditemukan. Ada: "+wb.SheetNames.join(", "),true); return; }
+        GD_DEALER=gdNormDealer(XLSX.utils.sheet_to_json(wb.Sheets[dn],{defval:""}));
+        GD_ITEMS=gdNormItems(XLSX.utils.sheet_to_json(wb.Sheets[inm],{defval:""}));
+        GD_FILES.dealer=f.name; GD_FILES.item=f.name;
+      }
+      const parts=[];
+      if(GD_DEALER.length) parts.push("Dealer: "+intFmt(GD_DEALER.length)+" baris");
+      if(GD_ITEMS.length) parts.push("Item: "+intFmt(GD_ITEMS.length)+" baris");
+      gdSetStatus("✓ "+parts.join(" · ")+(GD_DEALER.length&&GD_ITEMS.length?"":" — menunggu sheet lainnya"));
+      gdActivateIfReady();
+    }, gdSetStatus);
+  });
+}
+
+// ---- integrity: dealer vs internal breakdown + unmatched deliveries ----
+function gdCheckIntegrity(){
+  const box=document.getElementById('gudangWarn'); if(!box) return;
+  const dealerDeliv=new Set(GD_DEALER.map(d=>d.delivery));
+  const itemDeliv=new Set(GD_ITEMS.map(i=>i.delivery));
+  const itemsNoDealer=[...itemDeliv].filter(x=>!dealerDeliv.has(x));
+  const dealerNoItems=[...dealerDeliv].filter(x=>!itemDeliv.has(x));
+  const uniqShip=[...new Set(GD_DEALER.map(d=>d.shipto).filter(Boolean))].sort();
+  const uDealer=uniqShip.filter(s=>gdCustType(s)==="dealer");
+  const uInternal=uniqShip.filter(s=>gdCustType(s)==="internal");
+  const nameOf=s=>{ const d=GD_DEALER.find(x=>x.shipto===s); return d?d.customer:""; };
+  let msgs=[];
+  msgs.push("<b>"+uniqShip.length+" unique Ship-To</b> = <b>"+uDealer.length+" dealer</b> + "+uInternal.length+" internal (memo/inter-branch). KPI <b>Total Dealer</b> default menghitung "+uDealer.length+"; ubah filter <b>Tampilkan</b> untuk melihat internal.");
+  if(itemsNoDealer.length) msgs.push(intFmt(itemsNoDealer.length)+" delivery di Rincian Item tanpa baris Dealer yang cocok.");
+  if(dealerNoItems.length) msgs.push(intFmt(dealerNoItems.length)+" delivery di Dealer tanpa baris Rincian Item.");
+  msgs.push("<span id='gdDiagToggle' style='text-decoration:underline;cursor:pointer;'>Tampilkan rincian Ship-To ▾</span>");
+  const diag="<div id='gdDiagBox' style='display:none;margin-top:8px;max-height:200px;overflow:auto;font-family:ui-monospace,Menlo,monospace;font-size:11px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;'>"+
+    "<b>Dealer eksternal ("+uDealer.length+"):</b><br>"+uDealer.map(s=>s+" — "+escapeHtml(nameOf(s))).join("<br>")+
+    "<br><br><b>Internal — di luar Total Dealer ("+uInternal.length+"):</b><br>"+uInternal.map(s=>s+" — "+escapeHtml(nameOf(s))).join("<br>")+
+    (itemsNoDealer.length?"<br><br>Item tanpa Dealer:<br>"+itemsNoDealer.join(", "):"")+
+    (dealerNoItems.length?"<br><br>Dealer tanpa Item:<br>"+dealerNoItems.join(", "):"")+
+    "</div>";
+  box.innerHTML=msgs.join(" ")+diag; box.style.display="block";
+  const tg=document.getElementById('gdDiagToggle');
+  if(tg) tg.addEventListener('click',()=>{ const d=document.getElementById('gdDiagBox'); if(d) d.style.display=(d.style.display==="none"?"block":"none"); });
+}
+
+// ---- filters ----
+function gdPopulateFilters(){
+  const sales=[...new Set(GD_ITEMS.map(i=>i.d.salesman).filter(Boolean))].sort();
+  const cats=[...new Set(GD_ITEMS.map(i=>i.katpro))].sort();
+  const custs=[...new Set(GD_ITEMS.map(i=>i.d.shipto).filter(Boolean))]
+    .map(s=>({id:s,name:(GD_DEALER.find(d=>d.shipto===s)||{}).customer||""})).sort((a,b)=>a.id.localeCompare(b.id));
+  const fill=(id,arr,fn)=>{ const el=document.getElementById(id); if(!el) return; const cur=el.value; el.innerHTML='<option value="">Semua</option>'+arr.map(fn).join(""); el.value=cur; };
+  fill('gdSales',sales,s=>'<option>'+escapeHtml(s)+'</option>');
+  fill('gdCat',cats,c=>'<option>'+escapeHtml(c)+'</option>');
+  fill('gdCust',custs,c=>'<option value="'+escapeHtml(c.id)+'">'+escapeHtml(c.id)+' — '+escapeHtml(c.name)+'</option>');
+  const dates=GD_ITEMS.map(i=>i.giDate||i.d.giDate).filter(Boolean).sort();
+  if(dates.length){ const f=document.getElementById('gdFrom'), t=document.getElementById('gdTo'); if(f) f.min=dates[0]; if(t) t.max=dates[dates.length-1]; }
+}
+function gdQuickRange(q){
+  const dates=GD_ITEMS.map(i=>i.giDate||i.d.giDate).filter(Boolean).sort();
+  if(!dates.length) return ["",""];
+  const max=dates[dates.length-1], min=dates[0], md=new Date(max), iso=d=>d.toISOString().slice(0,10);
+  if(q==="all") return [min,max];
+  if(q==="today") return [max,max];
+  if(q==="7"){ const s=new Date(md); s.setDate(s.getDate()-6); return [iso(s),max]; }
+  if(q==="30"){ const s=new Date(md); s.setDate(s.getDate()-29); return [iso(s),max]; }
+  if(q==="mtd") return [max.slice(0,7)+"-01",max];
+  return [min,max];
+}
+function gdInRange(iso,from,to){ if(!from&&!to) return true; if(!iso) return false; if(from&&iso<from) return false; if(to&&iso>to) return false; return true; }
+function gdApplyFilters(){
+  const from=(document.getElementById('gdFrom')||{}).value||"";
+  const to=(document.getElementById('gdTo')||{}).value||"";
+  const type=(document.getElementById('gdType')||{}).value||"dealer";
+  const sales=(document.getElementById('gdSales')||{}).value||"";
+  const cat=(document.getElementById('gdCat')||{}).value||"";
+  const cust=(document.getElementById('gdCust')||{}).value||"";
+  GD_STATE.from=from; GD_STATE.to=to; GD_STATE.type=type;
+  GD_FILTERED=GD_ITEMS.filter(it=>{
+    const gi=it.giDate||it.d.giDate;
+    if(!gdInRange(gi,from,to)) return false;
+    if(type!=="all" && (it.d.type||gdCustType(it.d.shipto))!==type) return false;
+    if(sales && it.d.salesman!==sales) return false;
+    if(cat && it.katpro!==cat) return false;
+    if(cust && it.d.shipto!==cust) return false;
+    return true;
+  });
+  gdRenderKPIs(); gdRenderTrend(); gdRenderTop(); gdRenderTable();
+}
+// period-over-period
+function gdPrevPeriod(from,to){
+  if(!from||!to) return null;
+  const f=new Date(from), t=new Date(to);
+  const days=Math.round((t-f)/86400000)+1;
+  const pt=new Date(f); pt.setDate(pt.getDate()-1);
+  const pf=new Date(pt); pf.setDate(pf.getDate()-days+1);
+  const iso=d=>d.toISOString().slice(0,10);
+  return [iso(pf),iso(pt)];
+}
+function gdAggFor(from,to){
+  const type=GD_STATE.type||"dealer";
+  const items=GD_ITEMS.filter(it=>gdInRange(it.giDate||it.d.giDate,from,to)&&(type==="all"||(it.d.type||gdCustType(it.d.shipto))===type));
+  const deliv=new Set(items.map(i=>i.delivery));
+  const dealers=new Set([...deliv].map(dv=>(GD_BYDELIV[dv]||{}).shipto).filter(Boolean));
+  const amount=items.reduce((s,i)=>s+i.amount,0), qty=items.reduce((s,i)=>s+i.qty,0);
+  return {amount,qty,dealers:dealers.size,deliveries:deliv.size,avg:deliv.size?amount/deliv.size:0};
+}
+function gdDelta(cur,prev){
+  if(prev==null) return "";
+  if(prev===0) return cur>0?" <span class='delta up'>baru</span>":"";
+  const pct=((cur-prev)/prev)*100, up=pct>=0;
+  return " <span class='delta "+(Math.abs(pct)<0.05?"":up?"up":"down")+"'>"+(up?"▲":"▼")+" "+Math.abs(pct).toFixed(1)+"%</span>";
+}
+
+// ---- KPIs ----
+function gdRenderKPIs(){
+  const amount=GD_FILTERED.reduce((s,i)=>s+i.amount,0);
+  const qty=GD_FILTERED.reduce((s,i)=>s+i.qty,0);
+  const dealerSet=new Set(); GD_FILTERED.forEach(i=>{ if(i.d.shipto) dealerSet.add(i.d.shipto); });
+  const delivSet=new Set(GD_FILTERED.map(i=>i.delivery));
+  const dealers=dealerSet.size, deliveries=delivSet.size, avg=deliveries?amount/deliveries:0;
+  const pp=gdPrevPeriod(GD_STATE.from,GD_STATE.to);
+  const prev=pp?gdAggFor(pp[0],pp[1]):null;
+  const typeLbl={dealer:"dealer eksternal",all:"+ internal",internal:"internal saja"}[GD_STATE.type||"dealer"];
+  const host=document.getElementById('gudangKpi');
+  if(host) host.innerHTML=
+    kpiCardText("Amount Delivery", gdRp(amount)+(prev?gdDelta(amount,prev.amount):""), "total nilai", "c0")+
+    kpiCardText("Total Dealer", intFmt(dealers)+(prev?gdDelta(dealers,prev.dealers):""), typeLbl, "c1")+
+    kpiCardText("Total Delivery", intFmt(deliveries)+(prev?gdDelta(deliveries,prev.deliveries):""), "no. delivery unik", "c2")+
+    kpiCardText("Total Quantity", intFmt(qty)+(prev?gdDelta(qty,prev.qty):""), "unit terkirim", "c3");
+  const host2=document.getElementById('gudangKpi2');
+  if(host2) host2.innerHTML=
+    kpiCardText("Avg / Delivery", gdRp(avg)+(prev?gdDelta(avg,prev.avg):""), "rata-rata per delivery", "c0")+
+    kpiCardText("Kategori Product", intFmt(new Set(GD_FILTERED.map(i=>i.katpro)).size), "kategori aktif", "c2")+
+    kpiCardText("Salesman", intFmt(new Set(GD_FILTERED.map(i=>i.d.salesman).filter(Boolean)).size), "salesman aktif", "c1");
+  const note=document.getElementById('gdPpNote');
+  if(note) note.textContent = pp ? ("Periode pembanding: "+gdDisp(pp[0])+" – "+gdDisp(pp[1])+" (panjang sama, tepat sebelumnya).") : "Pilih rentang tanggal untuk mengaktifkan perbandingan periode.";
+}
+
+// ---- trend ----
+function gdRenderTrend(){
+  const map={};
+  GD_FILTERED.forEach(i=>{ const k=i.giDate||i.d.giDate||"(?)"; map[k]=(map[k]||0)+i.amount; });
+  const keys=Object.keys(map).sort();
+  if(GD_CHARTS.trend) GD_CHARTS.trend.destroy();
+  const cv=document.getElementById('gdTrend'); if(!cv) return;
+  GD_CHARTS.trend=new Chart(cv,{
+    type:'line',
+    data:{labels:keys.map(gdDisp),datasets:[{label:'Amount',data:keys.map(k=>map[k]),borderColor:'#b45309',backgroundColor:'rgba(180,83,9,.12)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:'#b45309',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>kFmt(c.parsed.y)}}},scales:{y:{ticks:{callback:v=>kFmt(v)}},x:{grid:{display:false}}}}
+  });
+}
+// ---- top N ----
+function gdRenderTop(){
+  const dim=(document.getElementById('gdTopDim')||{}).value||"cust";
+  const g={};
+  GD_FILTERED.forEach(it=>{
+    let key;
+    if(dim==="cust") key=(it.d.customer||it.d.shipto||"(?)");
+    else if(dim==="cat") key=it.katpro;
+    else key=it.d.salesman||"(?)";
+    g[key]=(g[key]||0)+it.amount;
+  });
+  const arr=Object.entries(g).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const colors=['#b45309','#c8324b','#0B4A8C','#4A7C82','#8B5BA6','#2C8FB0','#C77700','#1a7a4c','#D16A8C','#5F7E9C'];
+  if(GD_CHARTS.top) GD_CHARTS.top.destroy();
+  const cv=document.getElementById('gdTop'); if(!cv) return;
+  GD_CHARTS.top=new Chart(cv,{
+    type:'bar',
+    data:{labels:arr.map(x=>x[0].length>22?x[0].slice(0,21)+"…":x[0]),datasets:[{data:arr.map(x=>x[1]),backgroundColor:colors,borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>kFmt(c.parsed.x)}}},scales:{x:{ticks:{callback:v=>kFmt(v)}},y:{grid:{display:false},ticks:{font:{size:11}}}}}
+  });
+}
+
+// ---- summaries ----
+function gdSummaryCustomer(){
+  const g={};
+  GD_FILTERED.forEach(it=>{
+    const d=it.d, key=d.shipto||"(?)";
+    if(!g[key]) g[key]={shipto:key,customer:d.customer||"",amount:0,rows:{}};
+    g[key].amount+=it.amount;
+    const dv=it.delivery;
+    if(!g[key].rows[dv]) g[key].rows[dv]={delivery:dv,pick:d.pick||it.pick||"",giDate:d.giDate||it.giDate,amount:0};
+    g[key].rows[dv].amount+=it.amount;
+  });
+  return Object.values(g).map(x=>({
+    cells:[x.shipto,x.customer], cN:x.amount,
+    detail:{cols:["Delivery","Pick.reqst","GI Date","Amount"],
+      rows:Object.values(x.rows).sort((a,b)=>String(a.giDate).localeCompare(String(b.giDate)))
+        .map(r=>[r.delivery,r.pick,gdDisp(r.giDate),gdRp(r.amount)])}
+  }));
+}
+function gdSummaryCategory(){
+  const g={};
+  GD_FILTERED.forEach(it=>{
+    const key=it.katpro;
+    if(!g[key]) g[key]={cat:key,materials:new Set(),qty:0,amount:0,rows:{}};
+    g[key].materials.add(it.material); g[key].qty+=it.qty; g[key].amount+=it.amount;
+    const rk=it.delivery+"|"+it.material;
+    if(!g[key].rows[rk]) g[key].rows[rk]={delivery:it.delivery,pick:it.pick||it.d.pick||"",material:it.material,giDate:it.giDate,qty:0,amount:0};
+    g[key].rows[rk].qty+=it.qty; g[key].rows[rk].amount+=it.amount;
+  });
+  return Object.values(g).map(x=>({
+    cells:[x.cat,intFmt(x.materials.size),intFmt(x.qty)], cN:x.amount,
+    detail:{cols:["Delivery","Pick.reqst","Material","GI Date","Qty","Amount"],
+      rows:Object.values(x.rows).sort((a,b)=>b.amount-a.amount)
+        .map(r=>[r.delivery,r.pick,r.material,gdDisp(r.giDate),intFmt(r.qty),gdRp(r.amount)])}
+  }));
+}
+function gdSummarySalesman(){
+  const g={};
+  GD_FILTERED.forEach(it=>{
+    const key=it.d.salesman||"(?)";
+    if(!g[key]) g[key]={sales:key,cust:new Set(),cats:new Set(),amount:0,rows:{}};
+    if(it.d.shipto) g[key].cust.add(it.d.shipto);
+    g[key].cats.add(it.katpro); g[key].amount+=it.amount;
+    const dv=it.delivery;
+    if(!g[key].rows[dv]) g[key].rows[dv]={delivery:dv,pick:it.d.pick||it.pick||"",customer:it.d.customer||it.d.shipto||"(?)",giDate:it.d.giDate||it.giDate,amount:0};
+    g[key].rows[dv].amount+=it.amount;
+  });
+  return Object.values(g).map(x=>({
+    cells:[x.sales,intFmt(x.cust.size),intFmt(x.cats.size)], cN:x.amount,
+    detail:{cols:["Delivery","Pick.reqst","Customer","GI Date","Amount"],
+      rows:Object.values(x.rows).sort((a,b)=>b.amount-a.amount)
+        .map(r=>[r.delivery,r.pick,r.customer,gdDisp(r.giDate),gdRp(r.amount)])}
+  }));
+}
+const GD_TABDEF={
+  cust:{cols:["No. Customer","Customer Name","Amount"],numeric:[],build:gdSummaryCustomer,caption:"Setiap customer dengan total amount. Klik untuk rincian per-delivery (termasuk GI Date)."},
+  cat:{cols:["Category Product","# Material Code","Delivery Qty","Amount"],numeric:[1,2],build:gdSummaryCategory,caption:"Setiap kategori produk: jumlah material code, qty, dan amount. Klik untuk rincian per-material."},
+  sales:{cols:["Salesman","Total Customer","Total Category","Amount"],numeric:[1,2],build:gdSummarySalesman,caption:"Setiap salesman: jumlah customer & kategori dan total amount. Klik untuk rincian per-delivery."}
+};
+function gdRenderTable(){
+  const def=GD_TABDEF[GD_STATE.tab];
+  const host=document.getElementById('gudangSummaryTable'); if(!host) return;
+  const measureIdx=def.cols.length-1;
+  let rows=def.build();
+  const q=GD_STATE.search.trim().toLowerCase();
+  if(q) rows=rows.filter(r=>r.cells.some(v=>String(v).toLowerCase().includes(q)));
+  const sk=GD_STATE.sort.key;
+  if(sk!=null){
+    rows.sort((a,b)=>{
+      if(sk===measureIdx) return (a.cN-b.cN)*GD_STATE.sort.dir;
+      let va=a.cells[sk], vb=b.cells[sk];
+      if((def.numeric||[]).includes(sk)){
+        const na=parseFloat(String(va).replace(/[^\d.-]/g,"")), nb=parseFloat(String(vb).replace(/[^\d.-]/g,""));
+        if(!isNaN(na)&&!isNaN(nb)) return (na-nb)*GD_STATE.sort.dir;
+      }
+      return String(va).localeCompare(String(vb))*GD_STATE.sort.dir;
+    });
+  } else rows.sort((a,b)=>b.cN-a.cN);
+  GD_CURRENT_ROWS=rows;
+  const cap=document.getElementById('gdCaption'); if(cap) cap.textContent=def.caption;
+
+  const arrow=(i)=> GD_STATE.sort.key===i ? (GD_STATE.sort.dir>0?" ▲":" ▼") : "";
+  let h="<table><thead><tr>";
+  def.cols.forEach((c,i)=>{ const isNum=(i===measureIdx)||(def.numeric||[]).includes(i);
+    h+="<th data-gcol='"+i+"' class='sortable"+(isNum?"":" lft")+"' style='cursor:pointer;text-align:"+(i===0?"left":isNum?"right":"left")+";'>"+escapeHtml(c)+arrow(i)+"</th>"; });
+  h+="</tr></thead><tbody>";
+  if(!rows.length){ h+="<tr><td colspan='"+def.cols.length+"' style='text-align:center;color:var(--muted);padding:20px;'>Tidak ada data untuk filter ini.</td></tr>"; }
+  rows.forEach((r,ri)=>{
+    const nVal=gdRp(r.cN);
+    h+="<tr class='gd-parent' data-ri='"+ri+"' style='cursor:pointer;'>";
+    r.cells.forEach((v,i)=>{ const isNum=(def.numeric||[]).includes(i);
+      h+= i===0 ? "<td class='name'><span class='gd-exp' style='display:inline-block;width:14px;color:#b45309;font-weight:700;'>▸</span>"+escapeHtml(String(v))+"</td>"
+                : "<td"+(isNum?"":" class='name'")+" style='text-align:"+(isNum?"right":"left")+";'>"+escapeHtml(String(v))+"</td>"; });
+    h+="<td style='text-align:right;'>"+nVal+"</td></tr>";
+    // detail row
+    const dh=r.detail.cols.map((c,i)=>{ const isNum=(c==="Qty"||c==="Amount"); return "<th style='text-align:"+(isNum?"right":"left")+";'>"+escapeHtml(c)+"</th>"; }).join("");
+    const dr=r.detail.rows.map(row=>"<tr>"+row.map((v,i)=>{ const label=r.detail.cols[i]; const isNum=(label==="Qty"||label==="Amount"); return "<td style='text-align:"+(isNum?"right":"left")+";'>"+escapeHtml(String(v))+"</td>"; }).join("")+"</tr>").join("");
+    h+="<tr class='gd-detail' data-ri='"+ri+"' style='display:none;'><td colspan='"+def.cols.length+"' style='background:#fdfaf3;padding:0;'>"+
+       "<div style='padding:6px 12px 12px 34px;'><table style='width:100%;font-size:12px;'><thead><tr>"+dh+"</tr></thead><tbody>"+(dr||"<tr><td>—</td></tr>")+"</tbody></table></div></td></tr>";
+  });
+  h+="</tbody></table>";
+  host.innerHTML=h;
+  host.querySelectorAll('th[data-gcol]').forEach(th=> th.addEventListener('click',()=>{
+    const i=+th.dataset.gcol;
+    if(GD_STATE.sort.key===i) GD_STATE.sort.dir*=-1; else { GD_STATE.sort.key=i; GD_STATE.sort.dir=(i===measureIdx?-1:1); }
+    gdRenderTable();
+  }));
+  host.querySelectorAll('tr.gd-parent').forEach(tr=> tr.addEventListener('click',()=>{
+    const ri=tr.dataset.ri;
+    const dr=host.querySelector("tr.gd-detail[data-ri='"+ri+"']");
+    if(dr){ const open=dr.style.display!=="none"; dr.style.display=open?"none":"table-row";
+      const exp=tr.querySelector('.gd-exp'); if(exp) exp.textContent=open?"▸":"▾"; }
+  }));
+}
+
+// ---- render entry point (kept name) ----
+function renderGudang(){
+  const has=GD_DEALER.length>0 && GD_ITEMS.length>0;
+  const empty=document.getElementById('gudangEmpty');
+  const ct=document.getElementById('gudangContent');
+  if(empty) empty.style.display=has?'none':'block';
+  if(ct) ct.style.display=has?'':'none';
+  if(!has) return;
+  gdRenderKPIs(); gdRenderTrend(); gdRenderTop(); gdRenderTable();
+}
+
+// ---- CSV export ----
+function gdExportCSV(){
+  const def=GD_TABDEF[GD_STATE.tab];
+  const esc=v=>{ const s=String(v==null?"":v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  let lines=[def.cols.join(",")];
+  GD_CURRENT_ROWS.forEach(r=>{
+    lines.push(r.cells.concat([r.cN]).map(esc).join(","));
+    r.detail.rows.forEach(dr=>lines.push([""].concat(dr).map(esc).join(",")));
+  });
+  const blob=new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download="gudang-"+GD_STATE.tab+"-"+(GD_STATE.from||"all")+".csv"; a.click();
+}
+
+// ---- wiring ----
+document.addEventListener('DOMContentLoaded', ()=>{
+  // tag roles on inputs, then wire them
+  const roleMap=[['gudangInput','combined'],['gudangFile','combined'],
+                 ['gudangDealerInput','dealer'],['gudangDealerFile','dealer'],
+                 ['gudangItemInput','item'],['gudangItemFile','item']];
+  roleMap.forEach(([id,role])=>{ const el=document.getElementById(id); if(el){ el.dataset.gdrole=role; wireGudangInput(id); } });
+
+  // summary sub-tabs
+  const tabs=document.getElementById('gdTabs');
+  if(tabs) tabs.querySelectorAll('.bo-subtab').forEach(b=> b.addEventListener('click',()=>{
+    GD_STATE.tab=b.dataset.gd; GD_STATE.sort={key:null,dir:1}; GD_STATE.search="";
+    const sb=document.getElementById('gdSearch'); if(sb) sb.value="";
+    tabs.querySelectorAll('.bo-subtab').forEach(x=>x.classList.toggle('active',x===b));
+    gdRenderTable();
+  }));
+  // search
+  const sb=document.getElementById('gdSearch'); if(sb) sb.addEventListener('input',e=>{ GD_STATE.search=e.target.value; gdRenderTable(); });
+  // csv
+  const csv=document.getElementById('gdCsv'); if(csv) csv.addEventListener('click', gdExportCSV);
+  // top dim
+  const td=document.getElementById('gdTopDim'); if(td) td.addEventListener('change', gdRenderTop);
+  // date + selects
+  ['gdFrom','gdTo','gdType','gdSales','gdCat','gdCust'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('change',()=>{
+    if(id==='gdFrom'||id==='gdTo'){ const qb=document.getElementById('gdQuick'); if(qb) qb.querySelectorAll('.tg').forEach(b=>b.classList.remove('active')); }
+    gdApplyFilters();
+  }); });
+  // quick range buttons
+  const qb=document.getElementById('gdQuick');
+  if(qb) qb.querySelectorAll('.tg').forEach(b=> b.addEventListener('click',()=>{
+    qb.querySelectorAll('.tg').forEach(x=>x.classList.toggle('active',x===b));
+    const [f,t]=gdQuickRange(b.dataset.q);
+    const ff=document.getElementById('gdFrom'), tt=document.getElementById('gdTo');
+    if(ff) ff.value=f; if(tt) tt.value=t;
+    gdApplyFilters();
+  }));
+  // reset
+  const rs=document.getElementById('gdReset');
+  if(rs) rs.addEventListener('click',()=>{
+    ['gdSales','gdCat','gdCust'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+    const ty=document.getElementById('gdType'); if(ty) ty.value="dealer";
+    const qb2=document.getElementById('gdQuick'); if(qb2){ qb2.querySelectorAll('.tg').forEach(x=>x.classList.remove('active')); const allBtn=qb2.querySelector('[data-q="all"]'); if(allBtn) allBtn.classList.add('active'); }
+    const [f,t]=gdQuickRange("all");
+    const ff=document.getElementById('gdFrom'), tt=document.getElementById('gdTo'); if(ff) ff.value=f; if(tt) tt.value=t;
+    gdApplyFilters();
+  });
+});
 
 function setBOSubtab(sub){
   BO_SUBTAB=sub;
@@ -6036,6 +6947,7 @@ function setBOSubtab(sub){
   if(bar) bar.querySelectorAll('.bo-subtab').forEach(b=> b.classList.toggle('active', b.dataset.sub===sub));
   document.querySelectorAll('.bo-subpanel').forEach(p=> p.style.display=(p.dataset.sub===sub)?'':'none');
   if(sub==="stock") renderStock();
+  else if(sub==="gudang") renderGudang();
   else renderBackorder();
 }
 
